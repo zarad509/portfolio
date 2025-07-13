@@ -39,6 +39,28 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   }
+
+  // Dark Mode Toggle functionality
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const toggleIcon = darkModeToggle.querySelector('.toggle-icon');
+  
+  // Check for saved theme preference or default to light mode
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  updateToggleIcon(currentTheme);
+
+  darkModeToggle.addEventListener('click', function() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateToggleIcon(newTheme);
+  });
+
+  function updateToggleIcon(theme) {
+    toggleIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
+  }
 });
 
 // Add CSS animation for smooth reveal

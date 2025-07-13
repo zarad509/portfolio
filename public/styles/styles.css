@@ -1,10 +1,80 @@
+/* CSS Variables for Theme Switching */
+:root {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #e0e7ef;
+  --bg-card: #fff;
+  --bg-card-alt: #f2e9e4;
+  --text-primary: #22223b;
+  --text-secondary: #4a4e69;
+  --text-heading: #3a3a5a;
+  --accent-primary: #4a4e69;
+  --accent-secondary: #9a8c98;
+  --accent-tertiary: #c9ada7;
+  --shadow-light: rgba(74, 78, 105, 0.08);
+  --shadow-medium: rgba(74, 78, 105, 0.12);
+  --shadow-heavy: rgba(74, 78, 105, 0.16);
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --nav-border: rgba(74, 78, 105, 0.1);
+  --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-card: #333333;
+  --bg-card-alt: #404040;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-heading: #ffffff;
+  --accent-primary: #ff69b4;
+  --accent-secondary: #ff1493;
+  --accent-tertiary: #666666;
+  --shadow-light: rgba(0, 0, 0, 0.3);
+  --shadow-medium: rgba(0, 0, 0, 0.4);
+  --shadow-heavy: rgba(0, 0, 0, 0.5);
+  --nav-bg: rgba(26, 26, 26, 0.95);
+  --nav-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Dark Mode Toggle Button */
+.dark-mode-toggle {
+  margin-left: 20px;
+}
+
+.toggle-btn {
+  background: var(--accent-primary);
+  color: var(--bg-card);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.toggle-btn:hover {
+  background: var(--accent-secondary);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px var(--shadow-medium);
+}
+
+.toggle-btn:active {
+  transform: scale(0.95);
+}
+
+/* Apply CSS Variables to Existing Elements */
 body {
   font-family: 'Montserrat', Arial, sans-serif;
-  background: linear-gradient(120deg, #f8fafc 0%, #e0e7ef 100%);
-  color: #22223b;
+  background: linear-gradient(120deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
   margin: 0;
   padding: 0;
   line-height: 1.6;
+  transition: var(--transition);
 }
 
 section {
@@ -21,22 +91,22 @@ h1, h2, h3 {
 
 h1 {
   font-size: 2.8rem;
-  color: #3a3a5a;
+  color: var(--text-heading);
 }
 
 h2 {
   font-size: 2rem;
-  color: #4a4e69;
+  color: var(--text-secondary);
 }
 
 h3 {
   font-size: 1.3rem;
-  color: #22223b;
+  color: var(--text-primary);
 }
 
 .cta-button {
   display: inline-block;
-  background: #4a4e69;
+  background: var(--accent-primary);
   color: #fff;
   padding: 14px 32px;
   border-radius: 30px;
@@ -46,7 +116,9 @@ h3 {
   transition: background 0.2s;
 }
 .cta-button:hover {
-  background: #9a8c98;
+  background: var(--accent-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--shadow-medium);
 }
 
 .intro {
@@ -54,9 +126,9 @@ h3 {
   align-items: center;
   justify-content: center;
   min-height: 60vh;
-  background: linear-gradient(120deg, #c9ada7 0%, #f2e9e4 100%);
+  background: linear-gradient(120deg, var(--bg-card-alt) 0%, var(--bg-secondary) 100%);
   border-radius: 0 0 40px 40px;
-  box-shadow: 0 8px 32px rgba(74, 78, 105, 0.08);
+  box-shadow: 0 8px 32px var(--shadow-light);
 }
 .intro-content {
   text-align: center;
@@ -74,7 +146,7 @@ h3 {
   height: 180px;
   object-fit: cover;
   border-radius: 50%;
-  border: 4px solid #4a4e69;
+  border: 4px solid var(--accent-primary);
   box-shadow: 0 4px 16px rgba(74, 78, 105, 0.12);
 }
 .about-content {
@@ -88,8 +160,8 @@ h3 {
   padding: 0;
 }
 .skills-list li {
-  background: #f2e9e4;
-  color: #4a4e69;
+  background: var(--bg-card-alt);
+  color: var(--text-secondary);
   padding: 8px 18px;
   border-radius: 20px;
   font-size: 1rem;
@@ -97,7 +169,7 @@ h3 {
 }
 
 .projects {
-  background: #f2e9e4;
+  background: var(--bg-card-alt);
   border-radius: 24px;
   box-shadow: 0 4px 24px rgba(74, 78, 105, 0.06);
 }
@@ -108,7 +180,7 @@ h3 {
   justify-content: center;
 }
 .project-card {
-  background: #fff;
+  background: var(--bg-card);
   border-radius: 18px;
   box-shadow: 0 2px 12px rgba(74, 78, 105, 0.08);
   padding: 24px;
@@ -130,17 +202,17 @@ h3 {
 .project-link {
   display: inline-block;
   margin-top: 12px;
-  color: #4a4e69;
+  color: var(--text-secondary);
   font-weight: 700;
   text-decoration: underline;
   transition: color 0.2s;
 }
 .project-link:hover {
-  color: #9a8c98;
+  color: var(--accent-secondary);
 }
 
 .contact {
-  background: #fff;
+  background: var(--bg-card);
   border-radius: 24px;
   box-shadow: 0 4px 24px rgba(74, 78, 105, 0.06);
   text-align: center;
@@ -156,12 +228,12 @@ h3 {
 .contact-form textarea {
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #c9ada7;
+  border: 1px solid var(--accent-tertiary);
   font-size: 1rem;
   font-family: 'Montserrat', Arial, sans-serif;
 }
 .contact-form button {
-  background: #4a4e69;
+  background: var(--accent-primary);
   color: #fff;
   border: none;
   padding: 12px;
@@ -171,7 +243,9 @@ h3 {
   transition: background 0.2s;
 }
 .contact-form button:hover {
-  background: #9a8c98;
+  background: var(--accent-secondary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow-medium);
 }
 .social-links {
   display: flex;
@@ -179,15 +253,15 @@ h3 {
   gap: 24px;
 }
 .social-links a {
-  color: #4a4e69;
+  color: var(--text-secondary);
   transition: color 0.2s;
 }
 .social-links a:hover {
-  color: #9a8c98;
+  color: var(--accent-secondary);
 }
 
 .footer {
-  background: #4a4e69;
+  background: var(--accent-primary);
   color: #fff;
   padding: 32px 0 16px 0;
   border-radius: 24px 24px 0 0;
@@ -210,7 +284,7 @@ h3 {
   transition: color 0.2s;
 }
 .footer-nav a:hover {
-  color: #c9ada7;
+  color: var(--accent-tertiary);
 }
 .back-to-top {
   font-size: 1.5rem;
@@ -220,7 +294,7 @@ h3 {
   transition: color 0.2s;
 }
 .back-to-top:hover {
-  color: #c9ada7;
+  color: var(--accent-tertiary);
 }
 
 /* Navigation Styles */
@@ -228,11 +302,11 @@ h3 {
   position: fixed;
   top: 0;
   width: 100%;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--nav-bg);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(74, 78, 105, 0.1);
+  border-bottom: 1px solid var(--nav-border);
   z-index: 1000;
-  transition: all 0.3s ease;
+  transition: var(--transition);
 }
 
 .nav-container {
@@ -248,13 +322,13 @@ h3 {
 .nav-logo a {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #4a4e69;
+  color: var(--text-secondary);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .nav-logo a:hover {
-  color: #9a8c98;
+  color: var(--accent-secondary);
 }
 
 .nav-menu {
@@ -266,7 +340,7 @@ h3 {
 }
 
 .nav-menu li a {
-  color: #4a4e69;
+  color: var(--text-secondary);
   text-decoration: none;
   font-weight: 500;
   transition: color 0.3s ease;
@@ -274,7 +348,7 @@ h3 {
 }
 
 .nav-menu li a:hover {
-  color: #9a8c98;
+  color: var(--accent-secondary);
 }
 
 .nav-menu li a::after {
@@ -284,7 +358,7 @@ h3 {
   height: 2px;
   bottom: -5px;
   left: 0;
-  background-color: #9a8c98;
+  background-color: var(--accent-secondary);
   transition: width 0.3s ease;
 }
 
@@ -349,7 +423,7 @@ html {
 .pressure-text {
   display: inline-block;
   font-size: 2.8rem;
-  color: #4a4e69;
+  color: var(--text-secondary);
   font-weight: 700;
   transition: transform 0.2s cubic-bezier(.25,1.7,.35,.8), color 0.2s;
   cursor: pointer;
@@ -357,7 +431,7 @@ html {
 }
 .pressure-text:hover {
   transform: scale(1.12) rotate(-2deg);
-  color: #9a8c98;
+  color: var(--accent-secondary);
   text-shadow: 0 4px 24px rgba(74, 78, 105, 0.18);
 }
 @keyframes pressure-pop-in {
@@ -376,7 +450,7 @@ html {
 }
 
 .case-studies {
-  background: #fff;
+  background: var(--bg-card);
   border-radius: 24px;
   box-shadow: 0 4px 24px rgba(74, 78, 105, 0.06);
 }
@@ -387,7 +461,7 @@ html {
   justify-content: center;
 }
 .case-study-card {
-  background: #f2e9e4;
+  background: var(--bg-card-alt);
   border-radius: 18px;
   box-shadow: 0 2px 12px rgba(74, 78, 105, 0.08);
   padding: 24px;
@@ -409,13 +483,13 @@ html {
 .case-study-link {
   display: inline-block;
   margin-top: 12px;
-  color: #4a4e69;
+  color: var(--text-secondary);
   font-weight: 700;
   text-decoration: underline;
   transition: color 0.2s;
 }
 .case-study-link:hover {
-  color: #9a8c98;
+  color: var(--accent-secondary);
 }
 
 .hidden-project {
@@ -437,7 +511,7 @@ html {
 }
 
 .view-more-btn {
-  background: #4a4e69;
+  background: var(--accent-primary);
   color: #fff;
   border: none;
   padding: 14px 32px;
@@ -450,8 +524,9 @@ html {
 }
 
 .view-more-btn:hover {
-  background: #9a8c98;
+  background: var(--accent-secondary);
   transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--shadow-medium);
 }
 
 .view-more-btn:active {
