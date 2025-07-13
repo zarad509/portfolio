@@ -340,4 +340,120 @@ html {
     flex-direction: column;
     gap: 24px;
   }
+  .case-studies-grid {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+.pressure-text {
+  display: inline-block;
+  font-size: 2.8rem;
+  color: #4a4e69;
+  font-weight: 700;
+  transition: transform 0.2s cubic-bezier(.25,1.7,.35,.8), color 0.2s;
+  cursor: pointer;
+  animation: pressure-pop-in 0.7s cubic-bezier(.25,1.7,.35,.8);
+}
+.pressure-text:hover {
+  transform: scale(1.12) rotate(-2deg);
+  color: #9a8c98;
+  text-shadow: 0 4px 24px rgba(74, 78, 105, 0.18);
+}
+@keyframes pressure-pop-in {
+  0% {
+    transform: scale(0.7) rotate(2deg);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.15) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.case-studies {
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 4px 24px rgba(74, 78, 105, 0.06);
+}
+.case-studies-grid {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.case-study-card {
+  background: #f2e9e4;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(74, 78, 105, 0.08);
+  padding: 24px;
+  max-width: 300px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.case-study-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(74, 78, 105, 0.16);
+}
+.case-study-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.case-study-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #4a4e69;
+  font-weight: 700;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+.case-study-link:hover {
+  color: #9a8c98;
+}
+
+.hidden-project {
+  display: none;
+}
+
+.hidden-project.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hidden-project.revealed::after {
+  display: none;
+}
+
+.view-more-container {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.view-more-btn {
+  background: #4a4e69;
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 1rem;
+}
+
+.view-more-btn:hover {
+  background: #9a8c98;
+  transform: translateY(-2px);
+}
+
+.view-more-btn:active {
+  transform: translateY(0);
 }
