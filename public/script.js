@@ -61,6 +61,46 @@ document.addEventListener('DOMContentLoaded', function() {
   function updateToggleIcon(theme) {
     toggleIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
   }
+
+  // Contact form success message and reset
+  const contactForm = document.querySelector('.contact-form');
+  const contactSuccess = document.getElementById('contact-success');
+  if (contactForm && contactSuccess) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(contactForm);
+      fetch(contactForm.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(response => {
+        if (response.ok) {
+          contactForm.reset();
+          contactSuccess.style.display = 'block';
+          contactSuccess.classList.remove('hide');
+          setTimeout(() => {
+            contactSuccess.classList.add('hide');
+            setTimeout(() => {
+              contactSuccess.style.display = 'none';
+            }, 800);
+          }, 3000);
+          window.location.hash = '#contact';
+        } else {
+          response.json().then(data => {
+            contactSuccess.textContent = data.error || 'Oops! Something went wrong.';
+            contactSuccess.style.display = 'block';
+            contactSuccess.classList.remove('hide');
+          });
+        }
+      })
+      .catch(() => {
+        contactSuccess.textContent = 'Oops! Something went wrong.';
+        contactSuccess.style.display = 'block';
+        contactSuccess.classList.remove('hide');
+      });
+    });
+  }
 });
 
 // Add CSS animation for smooth reveal
