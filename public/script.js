@@ -13,6 +13,16 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  // Navbar shrink on scroll
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 50) {
+      navbar.classList.add('shrink');
+    } else {
+      navbar.classList.remove('shrink');
+    }
+  });
+
   // View More Projects functionality
   const viewMoreBtn = document.getElementById('viewMoreBtn');
   const hiddenProjects = document.querySelectorAll('.hidden-project');
